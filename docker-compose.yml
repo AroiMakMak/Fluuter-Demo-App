@@ -1,0 +1,15 @@
+version: "3.9"
+services:
+  backend:
+    build: ./apps/backend_api
+    command: npm run start:dev
+    ports: ["3001:3001"]
+    volumes:
+      - ./apps/backend_api:/usr/src/app
+      - /usr/src/app/node_modules
+  worker:
+    build: ./apps/worker_py
+    command: uvicorn app:app --host 0.0.0.0 --port 8011 --reload
+    ports: ["8011:8011"]
+    volumes:
+      - ./apps/worker_py:/app
